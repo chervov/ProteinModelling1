@@ -9,8 +9,7 @@ them.
 someone greps them.
 
 Each is one fact, with a `**Why:**` and `**How to apply:**`. Most exist because something went
-wrong once. Two memories on this machine are *not* copied here because they belong to an unrelated
-project (a CayleyPy/Kaggle combinatorics codebase).
+wrong once.
 
 The condensed version of what matters most is in
 [`../PROJECT_HANDOVER.md`](../PROJECT_HANDOVER.md) §5.
