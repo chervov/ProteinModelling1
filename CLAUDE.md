@@ -17,6 +17,7 @@ Then, depending on the task:
 | installing or running a ΔΔG method here | [`data/ddg/survey_claudesci/ddg_build_review.md`](data/ddg/survey_claudesci/ddg_build_review.md) |
 | building an HTML report | [`JAK2/clustering/jak2_build_html.md`](JAK2/clustering/jak2_build_html.md) |
 | one protein's clustering | that protein's `clustering/README.md` |
+| molab, marimo, background jobs | [`archive/session_memory/`](archive/session_memory/) — the operational lessons, one per file |
 
 ## Five things that will bite you
 

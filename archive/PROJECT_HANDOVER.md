@@ -226,6 +226,7 @@ protein at 30,000 variants/h.
 | `open_close.md`, `open_close/`, `reference_states.md` | how to tell the states apart, with reference values |
 | `conclusions_*.md`, `summary_*.md` | the October running log, chronological |
 | `literature/`, `external_data/ddg_literature.md` | reading list; 33 CrossRef-resolved DOIs |
+| `archive/session_memory/` | **16 operational lessons** copied from Claude's persistent memory, which normally lives outside the repo — molab/marimo traps, background-job handling, dbNSFP, PyRosetta |
 | `*/clustering/jak2_build_html.md` | **how to build the reports, and seven ways it went wrong** |
 | `~/protvar/` (outside repo) | the 1.5 GB ProtVar FoldX download |
 
