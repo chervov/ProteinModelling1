@@ -4,7 +4,9 @@
 from the repository's own record (1,802 commits, 9 Oct – 5 Nov 2026) plus direct memory of
 3–5 November. Nothing is remembered from before the repo began.*
 
-**Read this first, then the three files named in §8.**
+**Read this first, then the three files named in §8.** The numbers themselves are in §9, and
+[`handover_bundle.zip`](handover_bundle.zip) carries 103 scripts, 27 result files and 42 reports —
+everything needed to rerun or re-derive any of it.
 
 ---
 
@@ -266,3 +268,126 @@ Then, for whichever protein you are working on, that protein's `clustering/READM
 remembered number, and write down the errors alongside the results — most of the `*_info.md` files
 exist because a plausible-looking answer turned out to be wrong, and the record of *how* is worth
 more than the answer.
+
+---
+
+## 9. Results appendix — the numbers themselves
+
+Everything below is in [`handover_bundle.zip`](handover_bundle.zip) as machine-readable JSON, and
+in the repository in full. Reproduced here so the handover stands alone.
+
+### 9.1 The four clusterings
+
+| | JAK1 | JAK2 | JAK3 | TYK2 |
+|---|--:|--:|--:|--:|
+| variants | 21,926 | 21,508 | 21,356 | 22,553 |
+| C1 tolerant / C2 damaging | — | 7,910 / 13,598 | 9,436 / 11,920 | 9,144 / 13,409 |
+| iterations | — | 10 | 10 | 8 |
+| seed sensitivity | — | 0.9996–1.0000 | 0.9996–0.9999 | 0.9999 |
+| gnomAD pooled OR | — | 1.97 | 1.70 | 1.84 |
+| **gnomAD Mantel–Haenszel OR** | — | **1.54** | **1.53** | **1.52** |
+| ClinVar correct | — | 20/21 | 40/41 | 20/23 |
+| ClinVar, excluding seeds | — | 10/11 | 30/31 | — |
+
+Seeds are ClinVar-derived, so they inflate the raw ClinVar score; the excluding-seeds row is the
+honest one. JAK1 is measured against the paper's EV1 instead (ARI ≈ 0.49).
+
+### 9.2 Per-feature AUC against the clustering (circular — these built it)
+
+| feature | JAK1 | JAK2 | JAK3 | TYK2 |
+|---|--:|--:|--:|--:|
+| CADD | 0.928 | 0.955 | 0.957 | 0.973 |
+| PolyPhen-2 | — | 0.964 | 0.959 | 0.979 |
+| ClinPred | — | 0.951 | 0.972 | 0.980 |
+| AlphaMissense | 0.886 | 0.942 | 0.925 | 0.935 |
+| ESM-1b | 0.892 | 0.921 | 0.860 | 0.895 |
+| SIFT | — | 0.898 | 0.904 | 0.908 |
+| **RSA** *(not a feature)* | **0.782** | **0.765** | **0.767** | **0.816** |
+| ThermoMPNN *(not a feature)* | 0.745 | 0.764 | 0.762 | 0.791 |
+| FoldX | 0.719 | 0.742 | 0.749 | 0.752 |
+| ΔΔG closed | 0.744 | 0.713 | 0.712 | 0.746 |
+| ΔΔG open | 0.742 | 0.717 | 0.714 | 0.742 |
+| **ΔΔG delta** | **0.497** | **0.499** | **0.527** | **0.502** |
+
+**RSA — which is not a clustering feature — outranks every ΔΔG method on every protein.**
+
+### 9.3 Method agreement (Spearman, oriented so + = more damaging)
+
+| | JAK1 | JAK2 | JAK3 | TYK2 |
+|---|--:|--:|--:|--:|
+| Rosetta ↔ ThermoMPNN | 0.517 | 0.539 | 0.533 | 0.539 |
+| Rosetta ↔ FoldX | 0.527 | 0.544 | 0.558 | 0.555 |
+| FoldX ↔ ThermoMPNN | 0.690 | 0.697 | 0.702 | 0.689 |
+| **RSA ↔ ThermoMPNN** | **0.589** | **0.595** | **0.582** | **0.608** |
+| RSA ↔ Rosetta | 0.488 | 0.495 | 0.486 | 0.514 |
+
+A parallel session scored the 24-variant JAK2 panel with six methods and got inter-method
+Spearman **0.47–0.70** — same answer from a different scope.
+
+### 9.4 ΔΔG delta does not reproduce (JAK2, two independent model pairs)
+
+| quantity | Pearson r | Spearman ρ | median \|diff\| |
+|---|--:|--:|--:|
+| ΔΔG closed | 0.893 | 0.928 | 0.73 |
+| ΔΔG open | 0.870 | 0.906 | 1.02 |
+| **ΔΔG delta** | **0.074** | **0.155** | 1.39 |
+
+Median `delta` is **−0.003**: it is a difference of two large, strongly correlated numbers, so it
+is numerical noise — and noise does not survive a change of structures.
+
+### 9.5 The per-residue outlier tail (JAK2)
+
+Raw means, no clipping. **Rosetta: negative = destabilising. FoldX/ThermoMPNN: positive.**
+
+| alt | Rosetta mean | Rosetta median | FoldX mean | TMPNN mean |
+|---|--:|--:|--:|--:|
+| **P** | −198.51 | **−215.10** | 3.47 | 1.88 |
+| **W** | −197.45 | −7.78 | 4.07 | 0.70 |
+| **Y** | −164.51 | −6.23 | 3.35 | 0.71 |
+| **F** | −130.33 | −5.73 | 2.32 | 0.64 |
+| *overall* | *−54.97* | *−4.16* | *2.17* | *0.97* |
+
+Scale-free (share above each method's **own** 99th percentile; 1.0% is flat):
+
+| alt | Rosetta | FoldX | ThermoMPNN |
+|---|--:|--:|--:|
+| W | 6.0% | **6.0%** | 0.0% |
+| Y | 4.4% | **4.5%** | 0.0% |
+| F | 3.0% | **2.2%** | 0.0% |
+| P | 0.0% ← *z = +20.28, the whole distribution has moved* | 0.0% | 4.2% |
+
+**Aromatics are a shared, genuine steric tail. Proline is a Rosetta-only offset, not a tail.**
+
+### 9.6 Against the only experimental data (TYK2 DMS, 22,516 variants)
+
+| method | abundance \|ρ\| | IFN 100 U \|ρ\| |
+|---|--:|--:|
+| **AlphaMissense** | **0.418** | **0.341** |
+| CADD | 0.375 | 0.253 |
+| ESM-1b | 0.362 | 0.291 |
+| PolyPhen-2 | 0.339 | 0.256 |
+| ThermoMPNN | 0.295 | 0.268 |
+| RSA | 0.288 | 0.262 |
+| FoldX | 0.275 | 0.275 |
+| Rosetta closed | 0.261 | 0.230 |
+| ΔΔG delta | 0.010 | 0.006 |
+
+**Sequence predictors beat the stability methods even on the abundance arm** — which is close to a
+direct readout of folding stability, i.e. exactly what ΔΔG computes.
+
+### 9.7 Structures: the three states
+
+| | FERM–JH1 | JH1 vs closed ref, after JH2 fit |
+|---|--:|--:|
+| closed / autoinhibited | 40–45 Å | 0 |
+| **active dimer (7T6F-like)** | **~84 Å** | 81–83 Å |
+| open | 92–94 Å | 80–82 Å |
+
+Open and closed are ~81 Å apart on the arrangement metric; the active dimer is **46 Å from open**
+and 81–83 Å from closed — a genuinely third state. Two independent closed references (a homology
+model and the 4OLI crystal of a different paralogue) agree to **4.1 Å**, which calibrates the
+metric.
+
+**AlphaFold DB:** open for JAK1 (92.2 Å) and JAK2 (93.8 Å), **closed** for JAK3 (41.5 Å) and TYK2
+(39.7 Å). AFDB FERM–JH1 PAE: JAK3 18.5 → JAK2 21.0 → TYK2 23.1 → JAK1 25.8 Å, against a ~31 Å
+ceiling.
