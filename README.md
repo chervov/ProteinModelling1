@@ -2,6 +2,10 @@
 
 Structural and variant-effect modelling of the JAK family (JAK1, JAK2, JAK3, TYK2).
 
+**New here?** Start with **[`archive/PROJECT_HANDOVER.md`](archive/PROJECT_HANDOVER.md)** — the
+timeline, approaches, key findings and the traps worth knowing. Orientation for an agent session
+is in [`CLAUDE.md`](CLAUDE.md).
+
 ## Run in Colab
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/chervov/ProteinModelling1/blob/main/colab/tyk2_ddg_clash_diagnosis.ipynb)

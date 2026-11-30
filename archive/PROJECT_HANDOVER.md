@@ -231,6 +231,21 @@ protein at 30,000 variants/h.
 
 ---
 
+## 7b. What is NOT in the repository
+
+A restart on **this** machine is fine. A restart elsewhere is not, and the difference is worth
+knowing:
+
+| not in git | where | recoverable? |
+|---|---|---|
+| ~2.4 GB of raw run outputs | `~/JAK*_*`, `~/ddg_jak2`, `~/ddg_jak3`, `~/ddg_overnight` | **no** — the repo holds the derived results and the scripts, not the raw model outputs |
+| ProtVar FoldX dump, 1.5 GB | `~/protvar/foldx_energy_2025.02.10.csv.gz` | **no** — `ftp.ebi.ac.uk` is unreachable from this host; a JAK extract (89,927 rows) *is* committed |
+| `ALPHAGENOME_API_KEY` | `~/.env` | yes, from the AlphaGenome account |
+| PyRosetta install | `/opt/anaconda3` | yes, but it is a large download and a licence |
+| ThermoMPNN / RaSP / `rsalor` source trees | — | **already gone**; reinstall per `survey_claudesci/ddg_build_review.md` |
+
+The repo itself is **9.7 GB**, mostly committed run data under `*/runs/`.
+
 ## 8. If you are a new session, read these three first
 
 1. **`reference_states.md`** — the state definitions, reference values and the "vs AF2 means
